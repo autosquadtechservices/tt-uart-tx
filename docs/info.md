@@ -1,20 +1,20 @@
 <!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
+This file is used to generate your project datasheet.
 -->
 
 ## How it works
 
-Explain how your project works
+A UART transmitter (8 data bits, no parity, 1 stop bit). When START goes high for one clock,
+the byte on DATA0-DATA7 is sent on TX: a start bit (0), the 8 data bits (lowest bit first),
+then a stop bit (1). BUSY is high while the byte is being sent. At a 10 MHz clock the speed
+is 115200 baud (87 clocks per bit).
 
 ## How to test
 
-Explain how to use your project
+1. Set the byte to send on ui_in[7:0].
+2. Pulse uio_in[0] (START) high for one clock.
+3. Read the byte on uo_out[0] (TX) with any UART receiver at 115200 baud, 8N1.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+A USB-to-UART adapter connected to uo_out[0] to see the bytes on a PC.
